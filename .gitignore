@@ -15,6 +15,3 @@ frontend/dist/
 
 # Logs
 *.log
-
-# Model (too large for GitHub)
-backend/model.pkl

@@ -36,7 +36,7 @@ export default function Home() {
             // Fetch searched product
 
             const productResponse = await axios.get(
-                "http://127.0.0.1:8000/product",
+                "https://ecochoice-ai-backend.onrender.com/product",
                 {
                     params: {
                         product_name: product,
@@ -51,7 +51,7 @@ export default function Home() {
             // Fetch recommendations
 
             const response = await axios.get(
-                "http://127.0.0.1:8000/recommend",
+                "https://ecochoice-ai-backend.onrender.com/recommend",
                 {
                     params: {
                         product_name: product,
