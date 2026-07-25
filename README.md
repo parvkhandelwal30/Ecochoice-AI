@@ -281,3 +281,232 @@ Ecochoice-AI
 │
 └── README.md
 ```
+---
+
+# 🧠 Machine Learning Pipeline
+
+EcoChoice AI uses a Content-Based Recommendation System powered by Natural Language Processing (NLP). Instead of relying on user purchase history, the system analyzes product information to recommend similar and sustainable alternatives.
+
+---
+
+## 📊 Pipeline Overview
+
+```mermaid
+flowchart LR
+
+A[Raw Product Dataset]
+--> B[Data Cleaning]
+
+B --> C[Feature Engineering]
+
+C --> D[Combined Product Text]
+
+D --> E[TF-IDF Vectorization]
+
+E --> F[Cosine Similarity]
+
+F --> G[Hybrid Recommendation Engine]
+
+G --> H[Recommendation Modes]
+
+H --> I[Top N Recommendations]
+```
+
+---
+
+# 📂 Dataset
+
+The recommendation engine is built using an e-commerce product dataset containing approximately **5,000 products**.
+
+Each product contains attributes such as:
+
+| Feature | Description |
+|---------|-------------|
+| Product Name | Name of the product |
+| Brand | Product manufacturer |
+| Category | Main product category |
+| Description | Detailed product description |
+| Price | Discounted selling price |
+| Product Rating | Customer rating |
+| Sustainability Score | Environmental friendliness score |
+| Materials | Detected product materials |
+
+---
+
+# 🧹 Data Preprocessing
+
+Before training the recommendation model, the dataset undergoes several preprocessing steps.
+
+### ✔ Missing Value Handling
+
+- Remove incomplete records
+- Replace missing categorical values
+- Handle missing prices and ratings
+
+### ✔ Text Cleaning
+
+The following preprocessing techniques are applied to product descriptions:
+
+- Convert text to lowercase
+- Remove punctuation
+- Remove stop words
+- Normalize whitespace
+- Combine important textual features
+
+Example:
+
+```
+Brand +
+Category +
+Description +
+Detected Materials
+↓
+
+Combined Product Text
+```
+
+---
+
+# 🔤 Feature Engineering
+
+Multiple product attributes are merged into a single textual representation.
+
+Example:
+
+```
+Nike
+
+Running Shoes
+
+Breathable mesh upper
+
+Recycled Polyester
+```
+
+↓
+
+```
+Nike Running Shoes Breathable mesh upper Recycled Polyester
+```
+
+This combined representation improves semantic understanding during vectorization.
+
+---
+
+# 📈 TF-IDF Vectorization
+
+The textual product representation is transformed into numerical vectors using **Term Frequency–Inverse Document Frequency (TF-IDF)**.
+
+### Configuration
+
+- Stop Words Removal
+- Maximum Features = 5000
+- Minimum Document Frequency = 2
+
+Benefits:
+
+- Captures important product keywords
+- Reduces influence of common words
+- Generates sparse feature vectors
+- Improves semantic matching
+
+---
+
+# 📐 Cosine Similarity
+
+After vectorization, product similarity is computed using **Cosine Similarity**.
+
+Cosine Similarity measures the angle between two TF-IDF vectors.
+
+A value closer to **1** indicates highly similar products.
+
+A value closer to **0** indicates unrelated products.
+
+This enables EcoChoice AI to recommend products with similar characteristics rather than relying solely on product categories.
+
+---
+
+# 🌱 Hybrid Recommendation Model
+
+EcoChoice AI combines multiple factors instead of relying only on text similarity.
+
+The final recommendation score considers:
+
+- Semantic Similarity
+- Sustainability Score
+- Customer Rating
+- Product Category
+- Brand Similarity
+- Material Similarity
+- Price Similarity
+
+This hybrid approach produces recommendations that balance relevance, sustainability, and product quality.
+
+---
+
+# 🎯 Recommendation Modes
+
+Users can customize recommendations based on different priorities.
+
+### ⚖️ Balanced Mode
+
+Provides a balance between similarity, sustainability, and product quality.
+
+---
+
+### 🌱 Eco Mode
+
+Prioritizes products with higher sustainability scores.
+
+---
+
+### 💰 Budget Mode
+
+Focuses on affordable alternatives while maintaining relevance.
+
+---
+
+### 💎 Premium Mode
+
+Prioritizes highly rated premium products.
+
+---
+
+# 📊 Recommendation Process
+
+```mermaid
+flowchart TD
+
+A[User Selects Product]
+
+A --> B[Locate Product]
+
+B --> C[Extract Product Features]
+
+C --> D[Compute Semantic Similarity]
+
+D --> E[Evaluate Sustainability]
+
+E --> F[Compare Price]
+
+F --> G[Compare Brand]
+
+G --> H[Compare Materials]
+
+H --> I[Compute Final Hybrid Score]
+
+I --> J[Rank Products]
+
+J --> K[Return Top Recommendations]
+```
+
+---
+
+# 🚀 Advantages of the Model
+
+- Fast recommendation generation
+- Explainable recommendation scores
+- Sustainable product prioritization
+- Multiple recommendation strategies
+- Easily extendable to collaborative filtering
+- Scalable REST API integration
