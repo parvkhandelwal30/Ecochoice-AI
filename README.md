@@ -116,3 +116,168 @@ Each recommendation displays:
 - JSON Responses
 
 ---
+# 🏗️ System Architecture
+
+EcoChoice AI follows a modular full-stack architecture consisting of a React frontend, FastAPI backend, and an AI-powered recommendation engine.
+
+```mermaid
+flowchart LR
+
+A[👤 User]
+
+A --> B[🌐 React Frontend]
+
+B --> C[⚡ Axios API Requests]
+
+C --> D[🚀 FastAPI Backend]
+
+D --> E[🧠 Recommendation Engine]
+
+E --> F[📦 Product Dataset]
+
+E --> G[📊 TF-IDF Vectorizer]
+
+E --> H[📈 Cosine Similarity]
+
+E --> I[🌱 Sustainability Score]
+
+E --> J[⭐ Product Rating]
+
+G --> K[Hybrid AI Ranking]
+
+H --> K
+
+I --> K
+
+J --> K
+
+K --> D
+
+D --> B
+
+B --> A
+```
+
+---
+
+# 🤖 Recommendation Engine Workflow
+
+The recommendation engine uses Natural Language Processing (NLP) and a hybrid ranking algorithm to identify the most relevant and sustainable products.
+
+```mermaid
+flowchart TD
+
+A[User Searches Product]
+
+A --> B[Retrieve Product]
+
+B --> C[Generate TF-IDF Features]
+
+C --> D[Calculate Cosine Similarity]
+
+D --> E[Retrieve Sustainability Score]
+
+E --> F[Retrieve Product Rating]
+
+F --> G[Apply Recommendation Mode]
+
+G --> H[Calculate Hybrid Score]
+
+H --> I[Sort Recommendations]
+
+I --> J[Return Top 5 Products]
+```
+
+---
+
+# ⚙️ Hybrid Recommendation Formula
+
+The recommendation score is calculated using a weighted hybrid model.
+
+```text
+Final Score =
+(0.60 × Similarity Score)
++
+(0.30 × Sustainability Score)
++
+(0.10 × Product Rating)
+```
+
+Where:
+
+- **Similarity Score** is computed using TF-IDF and Cosine Similarity.
+- **Sustainability Score** represents the environmental friendliness of the product.
+- **Product Rating** represents customer satisfaction.
+
+---
+
+# 🌐 Application Workflow
+
+```mermaid
+sequenceDiagram
+
+participant User
+
+participant React
+
+participant FastAPI
+
+participant ML
+
+participant Dataset
+
+User->>React: Search Product
+
+React->>FastAPI: GET /recommend
+
+FastAPI->>Dataset: Fetch Product
+
+FastAPI->>ML: Generate Recommendations
+
+ML-->>FastAPI: Top Recommendations
+
+FastAPI-->>React: JSON Response
+
+React-->>User: Display Recommendation Cards
+```
+
+---
+
+# 📁 Project Structure
+
+```text
+Ecochoice-AI
+│
+├── backend
+│   ├── routes
+│   ├── utils
+│   ├── app.py
+│   ├── loader.py
+│   ├── recommender.py
+│   ├── schemas.py
+│   ├── config.py
+│   ├── model.pkl
+│   └── requirements.txt
+│
+├── frontend
+│   ├── public
+│   ├── src
+│   │   ├── api
+│   │   ├── components
+│   │   ├── pages
+│   │   ├── styles
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── package.json
+│   └── vite.config.js
+│
+├── notebooks
+│   ├── Data Exploration
+│   ├── Sustainability Intelligence
+│   ├── Hybrid Recommendation
+│   └── Evaluation and Explainability
+│
+├── data
+│
+└── README.md
+```
