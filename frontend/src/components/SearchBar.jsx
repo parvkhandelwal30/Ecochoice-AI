@@ -106,7 +106,7 @@ export default function SearchBar({
 
                     onChange={(e) => setProduct(e.target.value)}
 
-                    className="flex-1 rounded-xl border border-gray-300 p-4 text-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-600"
+                    className="flex-1 rounded-xl border border-gray-300 bg-white text-green-950 placeholder-green-800/60 dark:bg-gray-800 dark:text-green-200 dark:placeholder-green-400/70 p-4 text-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-600"
 
                 />
 
